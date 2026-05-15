@@ -10,7 +10,7 @@
 # usermod/groupmod + gosu.
 #
 # Security notes:
-#   - The dashboard service binds to 127.0.0.1 by default. It stores API
+#   - The dashboard service binds to 0.0.0.0 by default. It stores API
 #     keys; exposing it on LAN without auth is unsafe. If you want remote
 #     access, use an SSH tunnel or put it behind a reverse proxy that
 #     adds authentication -- do NOT pass --insecure --host 0.0.0.0.
@@ -51,4 +51,4 @@ services:
     environment:
       - HERMES_UID=${HERMES_UID:-10000}
       - HERMES_GID=${HERMES_GID:-10000}
-    command: ["dashboard", "--host", "127.0.0.1", "--no-open"]
+    command: ["dashboard", "--host", "0.0.0.0", "--no-open"]
