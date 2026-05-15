@@ -24,9 +24,9 @@ services:
     image: hermes-agent
     container_name: hermes
     restart: unless-stopped
-    network_mode: host
+
     volumes:
-      - ~/.hermes:/opt/data
+      - /home/dokploy/.hermes:/opt/data
     environment:
       - HERMES_UID=${HERMES_UID:-10000}
       - HERMES_GID=${HERMES_GID:-10000}
@@ -47,11 +47,11 @@ services:
     image: hermes-agent
     container_name: hermes-dashboard
     restart: unless-stopped
-    network_mode: host
+
     depends_on:
       - gateway
     volumes:
-      - ~/.hermes:/opt/data
+      - /home/dokploy/.hermes:/opt/data
     environment:
       - HERMES_UID=${HERMES_UID:-10000}
       - HERMES_GID=${HERMES_GID:-10000}
